@@ -20,7 +20,6 @@ An interactive, high-fidelity simulator for **Amplitude Modulation (AM)**, **Fre
 
 ## 🚀 Rapid Setup
 
-/github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
     ```
 1.  Open `index.html` in your browser.
 2.  **Done!** No API keys, zero configuration required.
