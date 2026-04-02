@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM-FM-PM Modulation Simulator | Digital Communication</title>
+    <meta name="description" content="Advanced Interactive Modulation Simulator for AM, FM, and PM. Visualize signals in real-time with textbook-quality formulas.">
+    <meta property="og:title" content="AM-FM-PM Modulation Simulator | Digital Communication">
+    <meta property="og:description" content="A premium interactive tool for visualizing signal modulation (AM, FM, PM) with real-time analytics.">
+    <meta property="og:type" content="website">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <h1><i class="fa-solid fa-wave-square"></i> AM-FM-PM Modulation Simulator</h1>
+    <div class="theme-switcher">
+        <button class="theme-btn active" data-theme="light" title="Light Mode">
+            <i class="fa-solid fa-sun"></i> <span>Light</span>
+        </button>
+        <button class="theme-btn" data-theme="dark" title="Dark Mode">
+            <i class="fa-solid fa-moon"></i> <span>Dark</span>
+        </button>
+        <button class="theme-btn" data-theme="night" title="Night Mode">
+            <i class="fa-solid fa-star"></i> <span>Night</span>
+        </button>
+    </div>
+</header>
+
+<main class="main-container">
+    <aside class="left-panel">
+        <section class="card">
+            <h3><i class="fa-solid fa-sliders"></i> Parameters</h3>
+            <div class="control-grid">
+                
+                <div class="control-group">
+                    <label>Carrier Amplitude (Ac)</label>
+                    <div class="input-row">
+                        <input type="range" id="ac" min="1" max="50" step="0.5" value="5">
+                        <input type="number" id="ac_num" value="5" step="0.5">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Message Amplitude (Am)</label>
+                    <div class="input-row">
+                        <input type="range" id="am" min="0" max="50" step="0.5" value="3">
+                        <input type="number" id="am_num" value="3" step="0.5">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Carrier Frequency (fc)</label>
+                    <div class="input-row">
+                        <input type="range" id="fc" min="1" max="100" step="1" value="20">
+                        <input type="number" id="fc_num" value="20">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Message Frequency (fm)</label>
+                    <div class="input-row">
+                        <input type="range" id="fm" min="1" max="20" step="0.5" value="2">
+                        <input type="number" id="fm_num" value="2">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Modulation Technique</label>
+                    <select id="type">
+                        <option value="AM">Amplitude Modulation (AM)</option>
+                        <option value="FM">Frequency Modulation (FM)</option>
+                        <option value="PM">Phase Modulation (PM)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="error" class="error-container"></div>
+        </section>
+
+        <section class="card">
+            <h3><i class="fa-solid fa-microchip"></i> Live Analysis</h3>
+            
+            <div class="analysis-section">
+                <div class="equation-label">Message Signal m(t)</div>
+                <div class="equation-box" id="msg_f">m(t) = Am cos(2πfmt)</div>
+                
+                <div class="equation-label">Carrier Signal c(t)</div>
+                <div class="equation-box" id="car_f">c(t) = Ac cos(2πfct)</div>
+                
+                <div class="equation-label">Modulated Signal s(t)</div>
+                <div class="equation-box highlight-eq" id="mod_f">s(t) = ...</div>
+            </div>
+
+            <div id="am-analysis" class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value" id="mu_val">0.6</span>
+                    <span class="stat-label">Mod. Index (μ)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="bw_val">4 Hz</span>
+                    <span class="stat-label">Bandwidth</span>
+                </div>
+            </div>
+
+            <div id="fm-analysis" class="stats-grid" style="display: none;">
+                <div class="stat-item">
+                    <span class="stat-value" id="beta_val">2.5</span>
+                    <span class="stat-label">Beta (β)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="dev_val">5.0</span>
+                    <span class="stat-label">Deviation</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="bw_fm_val">14 Hz</span>
+                    <span class="stat-label">BW (Carson)</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="theory-card">
+            <h3><i class="fa-solid fa-book"></i> Theory Reference</h3>
+            <div id="theory-content">
+                <h4 id="theory-title">Amplitude Modulation (AM)</h4>
+                <p id="theory-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+                    In AM, the instantaneous amplitude of the carrier wave is varied in proportion to the message signal m(t).
+                </p>
+                <ul id="theory-bullets" style="font-size: 0.8rem; padding-left: 1rem; color: var(--text-secondary);">
+                    <li>Simplest form of modulation.</li>
+                    <li>Power inefficient due to carrier power.</li>
+                    <li>Susceptible to noise and fading.</li>
+                </ul>
+            </div>
+        </section>
+
+        <button id="downloadBtn" class="card" style="width: 100%; cursor: pointer; background: var(--accent-blue-soft); border-color: var(--accent-blue); color: var(--accent-blue); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+            <i class="fa-solid fa-download"></i> Export Simulation Plot
+        </button>
+    </aside>
+
+    <article class="right-panel">
+        <div class="card" style="flex: 1;">
+            <div class="chart-header">
+                <h3><i class="fa-solid fa-chart-line"></i> Real-time Visualizer</h3>
+                <div id="warning-box" class="warning-pill"><i class="fa-solid fa-triangle-exclamation"></i> Overmodulation</div>
+            </div>
+            
+            <div class="charts-grid">
+                <div class="chart-wrapper">
+                    <div class="chart-header"><h4>Message Signal, m(t)</h4></div>
+                    <canvas id="msgChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <div class="chart-header"><h4>Carrier Signal, c(t)</h4></div>
+                    <canvas id="carChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <div class="chart-header"><h4>Modulated Wave, s(t)</h4></div>
+                    <canvas id="modChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </article>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
