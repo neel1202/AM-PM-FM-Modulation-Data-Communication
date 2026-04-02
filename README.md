@@ -6,6 +6,11 @@ An interactive, high-fidelity simulator for **Amplitude Modulation (AM)**, **Fre
 ![Version](https://img.shields.io/badge/version-2.1.0-green.svg)
 ![Status](https://img.shields.io/badge/status-Production--Ready-brightgreen.svg)
 
+
+LIVE DEMO LINK:
+https://am-pm-fm-modulation-data-communicat.vercel.app/
+
+
 ## ✨ Premium Features
 
 -   **🎯 Real-time Wave Synthesis**: Adjust signal parameters and instantly see the waveform changes on-the-fly.
@@ -35,7 +40,10 @@ An interactive, high-fidelity simulator for **Amplitude Modulation (AM)**, **Fre
 
 ## 📄 License
 
+
 This project is MIT Licensed. Feel free to use it for personal projects, academic research, or portfolio showcases!
 
 ---
+## Owner:Neel Shah 
+
 > *Empowering digital communication studies with modern web technology.*
